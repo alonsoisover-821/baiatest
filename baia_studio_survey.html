@@ -1,0 +1,213 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); }
+.survey-wrap { max-width: 640px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+.survey-header { margin-bottom: 2rem; }
+.survey-header h1 { font-size: 20px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 8px; }
+.survey-header p { font-size: 14px; color: var(--color-text-secondary); line-height: 1.6; }
+.section { margin-bottom: 2rem; }
+.section-title { font-size: 13px; font-weight: 500; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 0.5px solid var(--color-border-tertiary); padding-bottom: 8px; margin-bottom: 1.25rem; }
+.field { margin-bottom: 1.25rem; }
+.field label { display: block; font-size: 14px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 6px; }
+.field label .req { color: #E24B4A; margin-left: 2px; }
+.field input[type="date"],
+.field input[type="text"],
+.field input[type="email"],
+.field textarea { width: 100%; padding: 8px 12px; font-size: 14px; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); background: var(--color-background-primary); color: var(--color-text-primary); font-family: var(--font-sans); }
+.field textarea { min-height: 80px; resize: vertical; }
+.radio-group, .check-group { display: flex; flex-direction: column; gap: 8px; }
+.radio-group label, .check-group label { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 400; color: var(--color-text-primary); cursor: pointer; }
+.radio-group input, .check-group input { accent-color: #533AB7; width: 15px; height: 15px; flex-shrink: 0; }
+.grid-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.grid-table th { font-weight: 400; color: var(--color-text-secondary); padding: 6px 4px; text-align: center; font-size: 12px; }
+.grid-table th:first-child { text-align: left; }
+.grid-table td { padding: 7px 4px; text-align: center; border-top: 0.5px solid var(--color-border-tertiary); }
+.grid-table td:first-child { text-align: left; color: var(--color-text-primary); font-size: 13px; }
+.grid-table tr:hover td { background: var(--color-background-secondary); }
+.grid-table input[type="radio"] { accent-color: #533AB7; }
+.submit-btn { display: block; width: 100%; padding: 12px; background: #533AB7; color: #fff; border: none; border-radius: var(--border-radius-md); font-size: 15px; font-weight: 500; cursor: pointer; margin-top: 2rem; font-family: var(--font-sans); }
+.submit-btn:hover { background: #3C3489; }
+.thank-you { display: none; text-align: center; padding: 3rem 1rem; }
+.thank-you h2 { font-size: 20px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 8px; }
+.thank-you p { font-size: 14px; color: var(--color-text-secondary); }
+.check-hint { font-size: 12px; color: var(--color-text-tertiary); margin-top: 4px; }
+</style>
+
+<div class="survey-wrap">
+  <h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">BAIA STUDIO ご利用後アンケート</h2>
+
+  <div id="form-body">
+    <div class="survey-header">
+      <h1>BAIA STUDIO ご利用後アンケート</h1>
+      <p>この度はBAIA STUDIOをご利用いただき、誠にありがとうございました。<br>今後のサービス向上のため、アンケートにご協力ください（所要2〜3分）。</p>
+    </div>
+
+    <div class="section">
+      <div class="section-title">1. ご利用について</div>
+      <div class="field">
+        <label>ご利用日</label>
+        <input type="date" id="use-date">
+      </div>
+      <div class="field">
+        <label>会社名／お名前（任意）</label>
+        <input type="text" placeholder="例：株式会社〇〇 / 山田太郎">
+      </div>
+      <div class="field">
+        <label>ご利用用途 <span class="req">*</span></label>
+        <div class="radio-group">
+          <label><input type="radio" name="purpose" value="撮影（スチール）"> 撮影（スチール）</label>
+          <label><input type="radio" name="purpose" value="撮影（ムービー・MV）"> 撮影（ムービー・MV）</label>
+          <label><input type="radio" name="purpose" value="イベント・パーティー"> イベント・パーティー</label>
+          <label><input type="radio" name="purpose" value="POPUP"> POPUP</label>
+          <label><input type="radio" name="purpose" value="撮影会"> 撮影会</label>
+          <label><input type="radio" name="purpose" value="other"> その他：<input type="text" style="margin-left:6px;padding:2px 8px;font-size:13px;border:0.5px solid var(--color-border-secondary);border-radius:4px;width:160px;background:var(--color-background-primary);color:var(--color-text-primary);" placeholder="ご記入ください"></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">2. 満足度</div>
+      <p style="font-size:12px;color:var(--color-text-secondary);margin-bottom:12px;">各項目について、あてはまるものをお選びください（5：とても満足 〜 1：不満）</p>
+      <div style="overflow-x:auto;">
+        <table class="grid-table">
+          <thead>
+            <tr>
+              <th style="width:40%"></th>
+              <th>5<br><span style="font-size:10px;color:var(--color-text-tertiary)">とても満足</span></th>
+              <th>4</th><th>3</th><th>2</th>
+              <th>1<br><span style="font-size:10px;color:var(--color-text-tertiary)">不満</span></th>
+            </tr>
+          </thead>
+          <tbody id="grid-rows"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">3. 当施設をどこでお知りになりましたか（複数可）</div>
+      <div class="check-group">
+        <label><input type="checkbox" value="[R] studio"> ［R］studio</label>
+        <label><input type="checkbox" value="Instagram"> Instagram</label>
+        <label><input type="checkbox" value="紹介（知人・同業）"> 紹介（知人・同業）</label>
+        <label><input type="checkbox" value="制作会社・代理店経由"> 制作会社・代理店経由</label>
+        <label><input type="checkbox" value="Web検索"> Web検索</label>
+        <label><input type="checkbox" value="以前から知っていた"> 以前から知っていた</label>
+        <label><input type="checkbox" value="other"> その他：<input type="text" style="margin-left:6px;padding:2px 8px;font-size:13px;border:0.5px solid var(--color-border-secondary);border-radius:4px;width:160px;background:var(--color-background-primary);color:var(--color-text-primary);" placeholder="ご記入ください"></label>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">4. ご感想・ご要望</div>
+      <div class="field">
+        <label>良かった点</label>
+        <textarea placeholder="ご自由にお書きください"></textarea>
+      </div>
+      <div class="field">
+        <label>改善してほしい点・ご要望</label>
+        <textarea placeholder="ご自由にお書きください"></textarea>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">5. 今後について</div>
+      <div class="field">
+        <label>また利用したいと思いますか</label>
+        <div class="radio-group">
+          <label><input type="radio" name="revisit"> ぜひ利用したい</label>
+          <label><input type="radio" name="revisit"> 機会があれば</label>
+          <label><input type="radio" name="revisit"> どちらともいえない</label>
+          <label><input type="radio" name="revisit"> あまり利用しない</label>
+          <label><input type="radio" name="revisit"> 利用しない</label>
+        </div>
+      </div>
+      <div class="field">
+        <label>同業・知人に薦めたいと思いますか</label>
+        <div class="radio-group">
+          <label><input type="radio" name="recommend"> 強く薦めたい</label>
+          <label><input type="radio" name="recommend"> 薦めたい</label>
+          <label><input type="radio" name="recommend"> どちらともいえない</label>
+          <label><input type="radio" name="recommend"> あまり薦めない</label>
+          <label><input type="radio" name="recommend"> 薦めない</label>
+        </div>
+      </div>
+      <div class="field">
+        <label>次回ご希望の点（割引・平日昼・オプション等）</label>
+        <input type="text" placeholder="例：平日昼割引、延長オプション">
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">6. 掲載・ご連絡について</div>
+      <div class="field">
+        <label>撮影・イベントの様子や成果物を、当施設の実績紹介・SNSで掲載してもよろしいですか</label>
+        <div class="radio-group">
+          <label><input type="radio" name="publish"> 掲載可</label>
+          <label><input type="radio" name="publish"> 条件付きで可</label>
+          <label><input type="radio" name="publish"> 不可</label>
+          <label><input type="radio" name="publish" value="other"> その他：<input type="text" style="margin-left:6px;padding:2px 8px;font-size:13px;border:0.5px solid var(--color-border-secondary);border-radius:4px;width:160px;background:var(--color-background-primary);color:var(--color-text-primary);" placeholder="ご記入ください"></label>
+        </div>
+      </div>
+      <div class="field">
+        <label>会社名・案件名の掲載</label>
+        <div class="radio-group">
+          <label><input type="radio" name="name-pub"> 可</label>
+          <label><input type="radio" name="name-pub"> 不可</label>
+        </div>
+      </div>
+      <div class="field">
+        <label>空き枠・キャンペーンのご案内をメールで希望されますか</label>
+        <div class="radio-group">
+          <label><input type="radio" name="newsletter" id="nl-yes"> 希望する</label>
+          <label><input type="radio" name="newsletter" id="nl-no"> 希望しない</label>
+        </div>
+      </div>
+      <div class="field" id="email-field" style="display:none;">
+        <label>メールアドレス（ご案内をご希望の場合）</label>
+        <input type="email" placeholder="example@email.com">
+      </div>
+    </div>
+
+    <button class="submit-btn" onclick="submitForm()">送信する</button>
+  </div>
+
+  <div class="thank-you" id="thank-you">
+    <div style="font-size:40px;margin-bottom:16px;">✓</div>
+    <h2>ご回答ありがとうございました</h2>
+    <p style="margin-top:8px;">いただいたご意見は今後のサービス向上に活かしてまいります。<br>またのご利用をお待ちしております。</p>
+  </div>
+</div>
+
+<script>
+const gridRows = [
+  '総合満足度', '空間・内装の雰囲気', '設備（音響・照明・DJブース等）', 'スタッフの対応',
+  '予約・問い合わせ時の対応', '清潔感・管理状態', '料金の納得感', 'アクセス・立地'
+];
+const tbody = document.getElementById('grid-rows');
+gridRows.forEach((row, i) => {
+  const tr = document.createElement('tr');
+  let cells = `<td>${row}</td>`;
+  for (let v = 5; v >= 1; v--) {
+    cells += `<td><input type="radio" name="grid_${i}" value="${v}"></td>`;
+  }
+  tr.innerHTML = cells;
+  tbody.appendChild(tr);
+});
+
+document.getElementById('nl-yes').addEventListener('change', function() {
+  document.getElementById('email-field').style.display = this.checked ? 'block' : 'none';
+});
+document.getElementById('nl-no').addEventListener('change', function() {
+  document.getElementById('email-field').style.display = 'none';
+});
+
+function submitForm() {
+  const required = document.querySelector('input[name="purpose"]:checked');
+  if (!required) {
+    alert('「ご利用用途」は必須項目です。お選びください。');
+    return;
+  }
+  document.getElementById('form-body').style.display = 'none';
+  document.getElementById('thank-you').style.display = 'block';
+}
+</script>
